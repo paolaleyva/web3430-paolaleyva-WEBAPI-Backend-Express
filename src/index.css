@@ -1,0 +1,200 @@
+/* colors in one place so they're easy to tweak */
+:root {
+  --accent: #6c4bd8;       /* purple for buttons/links */
+  --accent-dark: #5236b0;
+  --danger: #d64545;       /* delete button */
+  --bg: #f6f5fb;           /* page background */
+  --card: #ffffff;
+  --text: #222;
+  --muted: #666;
+  --border: #e2e0ec;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  text-align: center;
+}
+
+/* keeps the footer at the bottom even when the page content is short:
+   the Layout div fills the screen height and <main> stretches to fill the gap */
+#root > div {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+main {
+  flex: 1;
+}
+
+/* site title */
+header h2 {
+  margin: 0;
+  padding: 1.25rem 0;
+  letter-spacing: 0.5px;
+}
+
+/* nav bar */
+.App-header {
+  background: var(--accent);
+  padding: 1rem 3rem;
+  text-align: left;
+}
+.App-header ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.App-header a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 1.1rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  transition: background 0.15s;
+}
+.App-header a:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+/* NavLink adds .active to the link for the page you're on */
+.App-header a.active {
+  background: #fff;
+  color: var(--accent);
+}
+
+/* page content */
+.page {
+  padding: 2rem 1rem 3rem;
+}
+.page h1 {
+  margin-top: 0.5rem;
+}
+
+/* error message (e.g. backend isn't running) */
+.error {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+/* projects table - white card with rounded corners */
+.project-table {
+  margin: 2rem auto 0;
+  border-collapse: collapse;
+  background: var(--card);
+  border-radius: 12px;
+  overflow: hidden; /* makes the rounded corners actually clip the rows */
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  font-size: 1.05rem;
+}
+.project-table th {
+  background: #efeafd;
+  color: var(--accent-dark);
+  text-transform: capitalize;
+  padding: 0.8rem 1.5rem;
+}
+.project-table td {
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--border);
+}
+.project-table tbody tr:hover {
+  background: #faf9ff;
+}
+
+/* form - label on the left, input on the right, inside a card */
+.project-form {
+  display: inline-block;
+  text-align: left;
+  background: var(--card);
+  padding: 1.75rem 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+.field {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  align-items: center;
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+}
+.field label {
+  text-transform: capitalize;
+}
+.field input {
+  width: min(20rem, 60vw); /* wide enough for longer descriptions, still fits on a phone */
+  box-sizing: border-box;
+  font: inherit;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.field input:focus {
+  border-color: var(--accent);
+}
+.field input[readonly] {
+  background: #f0f0f0;
+  color: var(--muted);
+}
+
+/* buttons */
+button {
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  padding: 0.5rem 1.1rem;
+  background: var(--accent);
+  color: #fff;
+  transition: background 0.15s, transform 0.1s;
+}
+button:hover {
+  background: var(--accent-dark);
+}
+button:active {
+  transform: scale(0.97);
+}
+/* edit = outlined, delete = red */
+.edit-btn {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+.edit-btn:hover {
+  background: #efeafd;
+}
+.delete-btn {
+  background: var(--danger);
+}
+.delete-btn:hover {
+  background: #b33636;
+}
+
+/* footer */
+.App-footer {
+  background: var(--accent);
+  color: #fff;
+  padding: 0.75rem 0;
+  font-size: 1rem;
+}
+
+/* accessibility - visible outline when tabbing with the keyboard */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #f2b705;
+  outline-offset: 2px;
+}
+/* hides text visually but screen readers still read it */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

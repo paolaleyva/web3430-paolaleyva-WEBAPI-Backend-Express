@@ -1,0 +1,27 @@
+{
+  "name": "webapi-backend-express",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Projects CRUD app - React frontend + Express backend in the same repo (no database yet)",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "server": "node server.js",
+    "dev:server": "nodemon --watch server.js --watch server server.js",
+    "dev:all": "concurrently -n client,server -c magenta,cyan \"npm run dev\" \"npm run dev:server\""
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-router-dom": "^7.6.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.5.0",
+    "concurrently": "^9.1.0",
+    "nodemon": "^3.1.10",
+    "vite": "^6.3.0"
+  }
+}
