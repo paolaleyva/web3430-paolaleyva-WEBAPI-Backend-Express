@@ -1,71 +1,69 @@
-# Coding the Web API Backend (Node.js and Express Only)
+# Projects CRUD App: React + Express
 
-Projects CRUD app: React (Vite) frontend and Express backend in **one repo**. No database yet. The backend sends back a hardcoded array of projects, and the React app shows them in the list.
+A web app for keeping track of projects, with a React frontend and a Node.js/Express backend in the same repo. The frontend gets its list of projects from the backend's REST API.
 
-The React side (`src/`) is a copy of the finished Frontend CRUD App, so nothing in `src/` needs to change.
+There's no database yet. The backend sends back a hardcoded list of projects, and the add, edit and delete endpoints are stubs: they answer "success" so the app keeps working, but nothing is saved. A refresh brings back the original list.
+
+## Features
+
+- Project list page that loads its projects from `GET /api/projects`
+- Add, edit and delete buttons that call the matching API endpoints
+- Express routes and controllers kept in their own files
+- Express serves the built React app in production, and refreshing on any page works
+
+## Tech stack
+
+| Part | Tools |
+|---|---|
+| Frontend | React 19, React Router 7, Vite |
+| Backend | Node.js, Express 5 |
+| Dev tools | nodemon (restarts the server on save), concurrently (runs frontend and backend together) |
 
 ## Running it
 
+You need Node.js (LTS).
+
 ```bash
 npm install
-npm run dev:all       # React on http://localhost:3000 + Express on http://localhost:8080
+npm run dev:all       # React on http://localhost:3000, API on http://localhost:8080
 ```
 
-You can also run the two halves in separate terminals with `npm run dev` and `npm run dev:server`.
+In development, Vite forwards any `/api` request from port 3000 to the backend on 8080 (see `vite.config.js`).
 
-Vite forwards `/api/*` from :3000 to :8080 (see `vite.config.js`).
-
-**Production-style check** (Express serves the built React app):
+To run it the way it runs in production:
 
 ```bash
 npm run build
-npm run server        # open http://localhost:8080
+npm run server        # everything on http://localhost:8080
 ```
 
-## TODO checklist (in video order)
+## API
 
-| # | Video | What to do | File |
-|---|---|---|---|
-| 1 | Initial Express Install | ✅ done for you: Express installed, `GET /api/test` works | `server.js` |
-| 2 | Serving Static Pages | ✅ done for you: serves `dist/` with an SPA fallback | `server.js` |
-| 3 | Frontend + Backend in Same Repo | ✅ done for you: one `package.json`, Vite proxy | `package.json`, `vite.config.js` |
-| 4 | Speeding Up Development | ✅ done for you: `nodemon` restarts on save (`npm run dev:server`) | `package.json` |
-| 5 | Creating api/projects | ✅ 3 hardcoded projects, `allProjectsAPI` sends them | `server/controllers/projects.js` |
-| 6 | Architecting Routes and Controllers | ✅ GET, POST, PUT, DELETE routes wired | `server/config/routes.js` |
-| 7 | Architecting Routes and Controllers | ✅ 3 stub controllers: log the request, respond `success` (POST includes `_id`) | `server/controllers/projects.js` |
-| 8 | Refactoring server.js | ✅ `server.js` only does setup; routes and controllers are in their own files | `server.js` |
+| Method | Endpoint | What it does |
+|---|---|---|
+| GET | `/api/projects` | Returns the hardcoded list of projects |
+| POST | `/api/projects` | Stub: logs the new project and returns `{ success, message, _id }` |
+| PUT | `/api/projects/:id` | Stub: logs the update and returns `{ success, message }` |
+| DELETE | `/api/projects/:id` | Stub: logs the delete and returns `{ success, message }` |
+| GET | `/api/test` | Quick check that the server is running |
 
-## API contract (what `src/api/projectsApi.js` expects)
+Each project looks like `{ _id, id, title, description }`. The `:id` in the URL is the project's `_id`.
 
-| Method | URL | Controller | Should respond |
-|---|---|---|---|
-| GET | `/api/projects` | `allProjectsAPI` | array: `[{ _id, id, title, description }, ...]` |
-| POST | `/api/projects` | `addProjectAPI` | `{ success, message, _id }` |
-| PUT | `/api/projects/:id` | `updateProjectAPI` | `{ success, message }` |
-| DELETE | `/api/projects/:id` | `delProjectAPI` | `{ success, message }` |
-
-`:id` is the project's `_id`, not its numeric `id`.
-
-## Smoke test before submitting
-
-- [ ] `http://localhost:8080/api/projects` in the browser shows the JSON array
-- [ ] `http://localhost:3000/list` shows the hardcoded projects in the table
-- [ ] Add, edit, and delete don't crash. Stubs don't save anything, so a refresh brings the original list back.
-- [ ] `npm run build && npm run server`, then `http://localhost:8080/list` works (including a refresh on `/list`)
-
-## Deliverables
-
-1. GitHub repo URL. Keep it **private** and share it with the instructor. If you used a branch, name it in a Canvas comment.
-2. A ~1 min screencast of the app working (upload it, or paste the URL in a comment).
-3. A short Canvas comment saying it's done and smoke tested.
-
-## Files
+## Project structure
 
 ```
-├── index.html, vite.config.js     React/Vite entry + /api proxy
-├── src/                           React app (unchanged from Frontend CRUD App)
-├── server.js                      Express setup, static files, SPA fallback
+├── index.html, vite.config.js      Vite entry point + /api proxy for development
+├── src/                            React app
+│   ├── components/                 pages: home, project list, project form, about
+│   ├── context/ProjectsContext.jsx shared project state, talks to the API
+│   ├── api/projectsApi.js          fetch calls to the backend
+│   └── config/projectFields.js     the project fields (used by the table and form)
+├── server.js                       Express setup: JSON parsing, request logging, routes, serves the React build
 └── server/
-    ├── config/routes.js           URL -> controller mapping
-    └── controllers/projects.js    hardcoded projects + stub controllers
+    ├── config/routes.js            API routes -> controllers
+    └── controllers/projects.js     hardcoded projects + stub controllers
 ```
+
+---
+
+Built for WEB 3430 at Weber State University.
